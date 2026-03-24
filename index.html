@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hogar Guatemala 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --bg0:#070604;--bg1:#0D0B09;--bg2:#161310;--bg3:#1E1A16;
+  --ink:#EDE9DE;--mu:rgba(237,233,222,.42);--fa:rgba(237,233,222,.16);
+  --ru:rgba(237,233,222,.08);--ru2:rgba(237,233,222,.14);
+  --disp:'Fraunces',serif;--sub:'DM Serif Display',serif;
+  --mono:'JetBrains Mono',monospace;--body:'DM Sans',sans-serif;
+  --nh:52px;--bh:58px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg0);
+  overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-top:var(--nh);padding-bottom:var(--bh)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;object-fit:cover}
+
+/* grain */
+body::before{content:'';position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:24px}}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes drawerOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* owner name */
+.h-owner{
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(237,233,222,.28);
+  margin-bottom:10px;
+  animation:fadeIn .6s .0s both;
+}
+.h-ey{animation:fadeIn .8s .15s both}
+.h-ey::before{animation:lineGrow .6s .3s both}
+.h-ti{animation:fadeUp .9s .2s cubic-bezier(.2,0,.1,1) both}
+.h-me{animation:fadeUp .8s .45s cubic-bezier(.2,0,.1,1) both}
+
+/* ── TOP NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:600;height:var(--nh);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(7,6,4,.94);backdrop-filter:blur(20px) saturate(200%);
+  -webkit-backdrop-filter:blur(20px) saturate(200%);border-bottom:1px solid var(--ru)}
+.nav__brand{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(237,233,222,.45);white-space:nowrap}
+.nav__links{display:none;gap:0}
+@media(min-width:640px){.nav__links{display:flex}}
+.nav__link{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--mu);padding:0 12px;height:var(--nh);display:flex;align-items:center;
+  border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.nav__link:hover{color:var(--ink);border-color:var(--ink)}
+.nav__count{font-family:var(--mono);font-size:10px;border:1px solid var(--ru);
+  padding:4px 10px;border-radius:2px;color:var(--mu);display:none;white-space:nowrap}
+@media(min-width:640px){.nav__count{display:block}}
+.burger{display:flex;flex-direction:column;gap:5px;padding:10px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+@media(min-width:640px){.burger{display:none}}
+.burger span{display:block;width:22px;height:1.5px;background:var(--mu);
+  transition:transform .25s,opacity .25s}
+body.mo .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+body.mo .burger span:nth-child(2){opacity:0}
+body.mo .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── MOBILE MENU ── */
+.mmenu{position:fixed;inset:0;z-index:550;background:rgba(7,6,4,.97);
+  backdrop-filter:blur(24px);display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+body.mo .mmenu{opacity:1;pointer-events:all}
+.mmenu a{font-family:var(--disp);font-size:clamp(34px,9vw,52px);font-weight:700;
+  color:var(--fa);letter-spacing:-1px;padding:4px 0;transition:color .2s}
+.mmenu a:hover{color:var(--ink)}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:600;height:var(--bh);
+  display:flex;align-items:center;background:rgba(7,6,4,.96);
+  backdrop-filter:blur(20px);border-top:1px solid var(--ru);
+  padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:640px){.bnav{display:none}}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 0;color:var(--mu);font-family:var(--mono);font-size:8px;
+  letter-spacing:1px;text-transform:uppercase;transition:color .2s;
+  -webkit-tap-highlight-color:transparent}
+.bnav a:active{color:var(--ink)}
+.bnav a .ph{font-size:19px}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:20px 20px 80px;position:relative;overflow:hidden}
+.hero__bg{position:absolute;inset:0;z-index:0;
+  background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=85&fit=crop&auto=format');
+  background-size:cover;background-position:center 40%;
+  filter:saturate(.55) brightness(.65)}
+.hero__ov{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(7,6,4,.6) 0%,rgba(7,6,4,.4) 50%,rgba(7,6,4,.88) 100%)}
+.hero__ct{position:relative;z-index:2}
+.h-ey{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--mu);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.h-ey::before{content:'';width:24px;height:1px;background:var(--mu);display:block}
+.h-ti{font-family:var(--disp);font-size:clamp(64px,17vw,148px);font-weight:800;
+  line-height:.9;letter-spacing:-3px;color:var(--ink);margin-bottom:24px}
+.h-ti em{font-style:italic;font-weight:300;color:var(--fa)}
+.h-me{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.h-de{font-size:13px;color:var(--mu);line-height:1.75;max-width:320px;font-weight:300}
+.h-st{display:flex;gap:20px;margin-left:auto}
+.h-sn{font-family:var(--disp);font-size:36px;font-weight:700;color:var(--ink);line-height:1;display:block}
+.h-sl{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mu);margin-top:3px;display:block}
+.hero__scroll{position:absolute;bottom:20px;right:20px;z-index:3;
+  display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--fa);
+  animation:scrollBounce 2.5s 2s ease-in-out infinite}
+.hero__scroll::before{content:'';width:20px;height:1px;background:currentColor;display:block}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:baseline;gap:12px;padding:44px 20px 24px;
+  border-bottom:1px solid var(--ru)}
+.sh-n{font-family:var(--mono);font-size:10px;color:var(--mu);letter-spacing:1px;flex-shrink:0}
+.sh-t{font-family:var(--sub);font-size:clamp(22px,5vw,34px);font-weight:400;color:var(--ink);line-height:1.1}
+.sh-s{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--mu);margin-left:auto;white-space:nowrap;align-self:center;display:none}
+@media(min-width:480px){.sh-s{display:block}}
+
+/* ══════════════════════════════════
+   STORE CARD — completely redesigned
+══════════════════════════════════ */
+.store{
+  border-bottom:2px solid var(--ru2);
+  position:relative;
+  background:var(--bg1);
+  transition:background .3s;
+}
+.store.on{background:var(--bg1)}
+
+/* thick colored left accent on desktop */
+@media(min-width:640px){
+  .store{padding-left:4px}
+  .store::before{content:'';position:absolute;left:0;top:0;bottom:0;
+    width:4px;background:var(--sc,#888);opacity:0;transition:opacity .5s .1s}
+  .store.on::before{opacity:1}
+}
+
+/* ── STORE HEADER BAR ── */
+.store__bar{
+  display:flex;align-items:center;gap:0;
+  padding:0;
+  background:var(--bg2);
+  border-bottom:1px solid var(--ru);
+  min-height:64px;
+}
+
+/* Logo area */
+.store__logo-cell{
+  width:80px;min-width:80px;height:64px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg3);
+  border-right:1px solid var(--ru);
+  flex-shrink:0;
+  padding:10px;
+}
+@media(min-width:400px){.store__logo-cell{width:96px;min-width:96px}}
+.store__logo-img{
+  width:44px;height:44px;
+  border-radius:10px;
+  object-fit:contain;
+  background:transparent;
+}
+/* fallback wordmark */
+.store__wm{
+  font-family:var(--disp);font-size:20px;font-weight:800;
+  color:var(--sc,#fff);letter-spacing:-.5px;line-height:1;
+  text-align:center;display:none;
+}
+
+/* Identity */
+.store__id{
+  flex:1;min-width:0;
+  padding:12px 16px;
+}
+.store__name{
+  font-family:var(--disp);font-size:clamp(18px,3.5vw,26px);
+  font-weight:700;color:var(--ink);line-height:1;margin-bottom:3px;
+}
+.store__meta{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;
+}
+.store__type{
+  font-family:var(--mono);font-size:9px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--mu);
+}
+.store__url-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:9px;color:var(--sc,#888);
+  border:1px solid var(--sc,#888);border-radius:2px;
+  padding:2px 7px;opacity:.6;transition:opacity .15s;
+  white-space:nowrap;
+}
+.store__url-badge:hover{opacity:1;text-decoration:none}
+
+/* Price badge */
+.store__price{
+  padding:12px 16px;text-align:right;flex-shrink:0;
+  border-left:1px solid var(--ru);
+  display:none;
+}
+@media(min-width:480px){.store__price{display:block}}
+.store__price-lbl{
+  font-family:var(--mono);font-size:8px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--mu);display:block;margin-bottom:2px;
+}
+.store__price-range{
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  color:var(--sc,#888);white-space:nowrap;display:block;
+}
+.store__price-usd{
+  font-family:var(--mono);font-size:10px;color:rgba(237,233,222,.28);
+  display:block;margin-top:1px;
+}
+
+/* ── STORE BODY ── */
+.store__body{padding:20px 20px 0}
+@media(min-width:640px){.store__body{padding:20px 24px 0}}
+
+.store__desc{
+  font-size:13px;color:var(--mu);line-height:1.72;font-weight:300;
+  max-width:580px;margin-bottom:18px;
+}
+.store__price-mobile{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+@media(min-width:480px){.store__price-mobile{display:none}}
+.store__price-mobile .lbl{font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--mu)}
+.store__price-mobile .val{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--sc,#888)}
+.store__price-mobile .usd{font-family:var(--mono);font-size:10px;color:var(--mu)}
+
+/* ── LOCATIONS ── */
+.locs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.loc{display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--ru);border-radius:3px;padding:5px 10px;
+  font-size:11px;color:var(--mu);background:rgba(237,233,222,.02);
+  transition:all .15s;white-space:nowrap}
+.loc:hover{color:var(--ink);background:rgba(237,233,222,.06);border-color:var(--ru2);
+  transform:translateY(-1px);text-decoration:none}
+.loc .ph{font-size:11px;flex-shrink:0}
+.loc-g:hover{border-color:rgba(66,133,244,.4);color:#8ab4f8}
+.loc-w:hover{border-color:rgba(100,220,150,.4);color:#5fe09a}
+
+/* ── GALLERY ── */
+.gal-hd{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mu);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.gal-hd::after{content:'';flex:1;height:1px;background:var(--ru)}
+
+/* ── COVERFLOW ── */
+.gallery{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:visible;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  padding:24px 0 28px;
+  gap:0;
+  perspective:800px;
+  -webkit-overflow-scrolling:touch;
+  /* hide horizontal bar */
+  -ms-overflow-style:none;
+}
+.gallery::-webkit-scrollbar{display:none}
+
+/* ghost padding so first/last card can center */
+.gallery::before,.gallery::after{
+  content:'';
+  flex-shrink:0;
+  width:calc(50% - 90px);
+}
+@media(min-width:400px){
+  .gallery::before,.gallery::after{width:calc(50% - 110px)}
+}
+@media(min-width:600px){
+  .gallery::before,.gallery::after{width:calc(50% - 130px)}
+}
+
+.gi{
+  flex-shrink:0;
+  scroll-snap-align:center;
+  border-radius:6px;
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+  width:180px;height:120px;
+  margin:0 6px;
+  /* default: side cards rotated */
+  transform:rotateY(40deg) scale(.82) translateZ(-60px);
+  opacity:.55;
+  transition:transform .4s cubic-bezier(.2,0,.1,1),
+             opacity .4s,
+             box-shadow .4s;
+  box-shadow:none;
+  will-change:transform,opacity;
+}
+@media(min-width:400px){.gi{width:220px;height:145px}}
+@media(min-width:600px){.gi{width:260px;height:168px}}
+
+/* active center card */
+.gi.cf-active{
+  transform:rotateY(0deg) scale(1) translateZ(0);
+  opacity:1;
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);
+}
+/* right-of-center */
+.gi.cf-right{
+  transform:rotateY(-40deg) scale(.82) translateZ(-60px);
+  opacity:.55;
+}
+.gi img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:filter .4s;
+  filter:brightness(.75) saturate(.7);
+  pointer-events:none;
+}
+.gi.cf-active img{filter:brightness(.95) saturate(1)}
+
+.gi-l{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:28px 10px 8px;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));
+  font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+  transition:opacity .3s;
+}
+.gi.cf-active .gi-l{color:rgba(255,255,255,.9)}
+
+/* coverflow dots */
+.cf-dots{
+  display:flex;justify-content:center;gap:6px;
+  padding:0 0 12px;
+}
+.cf-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(237,233,222,.2);
+  transition:background .3s,transform .3s;
+  cursor:pointer;
+}
+.cf-dot.active{
+  background:var(--sc,rgba(237,233,222,.7));
+  transform:scale(1.4);
+}
+
+/* ══════════════════════════════════
+   CATEGORY DRAWERS — elegant accordion
+══════════════════════════════════ */
+.catdrawers{margin:0;border-top:1px solid var(--ru)}
+.catd{border-bottom:1px solid var(--ru)}
+
+.catd__trigger{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 20px;
+  cursor:pointer;
+  user-select:none;
+  transition:background .15s;
+  -webkit-tap-highlight-color:transparent;
+  list-style:none;
+}
+@media(min-width:640px){.catd__trigger{padding:13px 24px}}
+.catd__trigger:hover{background:rgba(237,233,222,.03)}
+.catd__trigger::-webkit-details-marker{display:none}
+.catd__trigger::marker{display:none}
+
+.catd__icon{
+  width:28px;height:28px;border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(237,233,222,.06);
+  font-size:14px;
+  transition:background .2s;
+}
+.catd[open] .catd__icon{background:rgba(var(--scr),0.15)}
+
+.catd__name{
+  font-family:var(--body);font-size:13px;font-weight:500;
+  color:rgba(237,233,222,.75);flex:1;
+  transition:color .15s;
+}
+.catd[open] .catd__name{color:var(--ink)}
+
+.catd__count{
+  font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:var(--mu);margin-right:4px;
+}
+
+.catd__arrow{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(237,233,222,.06);
+  flex-shrink:0;
+  transition:transform .3s,background .2s;
+  font-size:10px;color:var(--mu);
+}
+.catd[open] .catd__arrow{
+  transform:rotate(180deg);
+  background:rgba(var(--scr),0.12);
+  color:var(--ink);
+}
+
+/* Drawer content */
+.catd__body{
+  padding:4px 20px 16px;
+  animation:drawerOpen .25s cubic-bezier(.2,0,.1,1) both;
+}
+@media(min-width:640px){.catd__body{padding:4px 24px 18px}}
+
+/* Item grid inside drawer */
+.cat-items{display:flex;flex-wrap:wrap;gap:5px}
+
+a.ci{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--body);font-size:12px;font-weight:500;
+  color:rgba(237,233,222,.65);
+  padding:6px 12px;
+  border:1px solid var(--ru);border-radius:3px;
+  background:rgba(237,233,222,.02);
+  transition:all .15s;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+a.ci .ph{font-size:10px;opacity:.35;transition:opacity .15s;flex-shrink:0}
+a.ci:hover{
+  color:var(--ink);background:rgba(237,233,222,.06);
+  border-color:var(--ru2);transform:translateY(-1px);
+  text-decoration:none;
+}
+a.ci:hover .ph{opacity:.8}
+a.ci:active{transform:scale(.97)}
+
+/* Price range chip inside drawer */
+.ci-price{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  padding:6px 12px;border-radius:3px;
+  border:1px solid var(--sc,#888);
+  color:var(--sc,#888);opacity:.5;
+  white-space:nowrap;cursor:default;
+  background:transparent;
+}
+
+/* store footer spacer */
+.store__foot{height:24px}
+
+/* ══════════════════════════════════
+   COMPARISON TABLE — fully responsive
+══════════════════════════════════ */
+
+/* Mobile: card-per-row layout */
+.compare-cards{display:flex;flex-direction:column;gap:12px;padding:0 20px}
+@media(min-width:700px){.compare-cards{display:none}}
+
+.ccard{
+  background:var(--bg2);border:1px solid var(--ru);border-radius:8px;
+  overflow:hidden;display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:stretch;
+}
+.ccard__dot-col{
+  width:5px;
+  background:var(--cc,#888);
+  border-radius:0;
+}
+.ccard__inner{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ccard__name{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--ink)}
+.ccard__prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ccard__q{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--cc,#888)}
+.ccard__usd{font-family:var(--mono);font-size:11px;color:var(--mu)}
+.ccard__tags{display:flex;flex-wrap:wrap;gap:4px}
+.ctag{display:inline-block;font-size:10px;color:rgba(237,233,222,.5);
+  border:1px solid var(--ru);padding:2px 7px;border-radius:2px;white-space:nowrap}
+
+/* Desktop: full table */
+.compare-table-wrap{display:none;overflow-x:auto;
+  border:1px solid var(--ru);border-radius:6px;margin:0 20px}
+@media(min-width:700px){.compare-table-wrap{display:block}}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead tr{background:rgba(237,233,222,.04)}
+thead th{padding:13px 16px;text-align:left;font-family:var(--mono);
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mu);border-bottom:1px solid var(--ru);white-space:nowrap}
+thead th:first-child{color:var(--ink)}
+thead th.th-usd{color:rgba(200,200,160,.7)}
+tbody tr{border-bottom:1px solid var(--ru);transition:background .12s,transform .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(237,233,222,.025);transform:translateX(2px)}
+tbody td{padding:12px 16px;vertical-align:middle;color:rgba(237,233,222,.5)}
+.tds{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tdot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.tdp{font-family:var(--mono);font-weight:600;font-size:12px;white-space:nowrap}
+.tdpu{font-family:var(--mono);font-size:11px;color:var(--mu);white-space:nowrap}
+.tc{display:inline-block;font-size:10px;color:rgba(237,233,222,.4);
+  border:1px solid rgba(237,233,222,.08);padding:2px 6px;border-radius:2px;
+  margin:1px 1px 1px 0;white-space:nowrap}
+.tcn{color:rgba(237,233,222,.18);border:none;font-style:italic}
+
+/* ── QUICK LINKS ── */
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--ru);border:1px solid var(--ru);margin:0 20px;
+  border-radius:6px;overflow:hidden}
+@media(min-width:600px){.qg{grid-template-columns:repeat(4,1fr)}}
+.qc{background:var(--bg1);padding:16px}
+.qcat{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mu);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--ru)}
+.ql{list-style:none;display:flex;flex-direction:column;gap:7px}
+.ql a{font-size:11px;color:rgba(237,233,222,.4);
+  display:flex;align-items:center;gap:6px;transition:color .15s,padding-left .12s}
+.ql a .ph{font-size:11px;color:rgba(237,233,222,.18);transition:color .15s}
+.ql a:hover{color:var(--ink);padding-left:4px}
+.ql a:hover .ph{color:var(--ink)}
+
+/* ── TIPS ── */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ru)}
+@media(min-width:600px){.tg{grid-template-columns:repeat(4,1fr)}}
+.tip{background:var(--bg0);padding:20px 18px;transition:background .2s,transform .2s}
+.tip:hover{background:var(--bg1);transform:translateY(-2px)}
+.tn{font-family:var(--mono);font-size:10px;color:rgba(237,233,222,.12);
+  margin-bottom:10px;display:block}
+.tt{font-family:var(--sub);font-size:15px;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.td2{font-size:12px;color:var(--mu);line-height:1.65;font-weight:300}
+
+/* ── FOOTER ── */
+.foot{padding:36px 20px 28px;border-top:1px solid var(--ru);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.fb{font-family:var(--disp);font-size:28px;font-weight:700;
+  color:rgba(237,233,222,.1);line-height:1;letter-spacing:-1px}
+.fm{font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:rgba(237,233,222,.18);line-height:1.9;text-align:right}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rv.on{opacity:1;transform:none}
+.store.on .store__bar{animation:fadeIn .4s both}
+.store.on .store__body{animation:fadeUp .5s .08s both}
+.store.on .catdrawers{animation:fadeUp .5s .12s both}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="nav">
+  <span class="nav__brand">Hogar GT &middot; 2026</span>
+  <div class="nav__links">
+    <a href="#muebles" class="nav__link">Mueblerias</a>
+    <a href="#electro" class="nav__link">Electro</a>
+    <a href="#compare" class="nav__link">Comparar</a>
+    <a href="#links"   class="nav__link">Links</a>
+    <a href="#tips"    class="nav__link">Tips</a>
+  </div>
+  <span class="nav__count">9 Tiendas</span>
+  <div class="burger" id="bg"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mmenu" id="mm">
+  <a href="#muebles" class="mml">Mueblerias</a>
+  <a href="#electro" class="mml">Electro</a>
+  <a href="#compare" class="mml">Comparar</a>
+  <a href="#links"   class="mml">Links</a>
+  <a href="#tips"    class="mml">Tips</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__ov"></div>
+  <div class="hero__ct">
+    <div class="h-owner">Pedrito Martinez</div>
+    <div class="h-ey">Guia de compra &mdash; Guatemala 2026</div>
+    <h1 class="h-ti">Equipa<br><em>tu</em><br>hogar</h1>
+    <div class="h-me">
+      <p class="h-de">9 tiendas. 67 links verificados. Precios en quetzales y dolares. Ubicaciones con Maps y Waze.</p>
+      <div class="h-st">
+        <div><span class="h-sn">9</span><span class="h-sl">Tiendas</span></div>
+        <div><span class="h-sn">67</span><span class="h-sl">Links OK</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll">scroll</div>
+</section>
+
+
+<!-- ═══════════ MUEBLERIAS ═══════════ -->
+<section id="muebles">
+  <div class="sh rv">
+    <span class="sh-n">01</span>
+    <h2 class="sh-t">Mueblerias y Hogar</h2>
+    <span class="sh-s">7 Tiendas</span>
+  </div>
+
+  <!-- macro to build a store — repeated 7 times -->
+
+  <!-- ─── SIMAN ─── -->
+  <article class="store rv" style="--sc:#3E72D4;--scr:62,114,212">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img" 
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://gt.siman.com&size=128"
+          alt="Siman" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">S</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Almacenes Siman</div>
+        <div class="store__meta">
+          <span class="store__type">Depto. regional</span>
+          <a class="store__url-badge" href="https://gt.siman.com/muebles" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>gt.siman.com
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q79&ndash;Q40,399</span>
+        <span class="store__price-usd">$10&ndash;$5,247</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span>
+        <span class="val">Q79&ndash;Q40,399</span>
+        <span class="usd">/ $10&ndash;$5,247</span>
+      </div>
+      <p class="store__desc">Cadena centroamericana con la mayor seleccion del mercado. Linea Ashley, marcas nacionales e internacionales. Credisiman hasta 36 cuotas. 4 sucursales en Ciudad de Guatemala.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Siman+Los+Proceres+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Los Proceres Z10</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Siman+Los+Proceres+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Siman+Miraflores+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Miraflores Z11</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Siman+Miraflores+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Siman+Oakland+Mall+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Oakland Mall Z10</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Siman+Pradera+Concepcion+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Pradera Concepcion</a>
+        <a class="loc" href="https://gt.siman.com/sucursales" target="_blank" rel="noopener"><i class="ph ph-buildings"></i>Todas las sucursales</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://gt.siman.com/muebles/salas" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/7569981/104780081-IA.jpg" alt="Salas" loading="lazy"><span class="gi-l">Salas</span></a>
+        <a class="gi" href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/4606514/102757698_30.jpg" alt="Comedor" loading="lazy"><span class="gi-l">Comedor</span></a>
+        <a class="gi" href="https://gt.siman.com/muebles/muebles-de-dormitorio" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/6784987/104506041_1_AMBIENTADA.jpg" alt="Dormitorio" loading="lazy"><span class="gi-l">Dormitorio</span></a>
+        <a class="gi" href="https://gt.siman.com/muebles/salas/reclinables" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/7569981/104780081-IA.jpg" alt="Reclinables" loading="lazy"><span class="gi-l">Reclinables</span></a>
+        <a class="gi" href="https://gt.siman.com/muebles/mueble-de-exterior" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/7325386/104940270_ia.jpg" alt="Exterior" loading="lazy"><span class="gi-l">Exterior</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd" style="--scr:62,114,212">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-couch"></i></span>
+          <span class="catd__name">Sala</span>
+          <span class="catd__count">6 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body">
+          <div class="cat-items">
+            <a class="ci" href="https://gt.siman.com/muebles/salas/juegos-de-sala" target="_blank" rel="noopener">Juegos de sala<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/salas" target="_blank" rel="noopener">Sofas<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/salas/sillones-individuales" target="_blank" rel="noopener">Sillones<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/salas/reclinables" target="_blank" rel="noopener">Reclinables<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/salas" target="_blank" rel="noopener">Seccionales<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/salas" target="_blank" rel="noopener">Love Seats<i class="ph ph-arrow-up-right"></i></a>
+            <span class="ci-price">Q126&ndash;Q14,999 &middot; $16&ndash;$1,948</span>
+          </div>
+        </div>
+      </details>
+      <details class="catd" style="--scr:62,114,212">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-fork-knife"></i></span>
+          <span class="catd__name">Comedor</span>
+          <span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body">
+          <div class="cat-items">
+            <a class="ci" href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener">Juegos de comedor<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener">Chineros y bufeteras<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener">Sillas de comedor<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener">Mesas<i class="ph ph-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </details>
+      <details class="catd" style="--scr:62,114,212">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-bed"></i></span>
+          <span class="catd__name">Dormitorio</span>
+          <span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body">
+          <div class="cat-items">
+            <a class="ci" href="https://gt.siman.com/muebles/muebles-de-dormitorio" target="_blank" rel="noopener">Juegos de recamara<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/muebles-de-dormitorio/gaveteros" target="_blank" rel="noopener">Gaveteros<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/muebles-de-dormitorio" target="_blank" rel="noopener">Camas<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/muebles-de-dormitorio" target="_blank" rel="noopener">Colchones<i class="ph ph-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </details>
+      <details class="catd" style="--scr:62,114,212">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-dots-three"></i></span>
+          <span class="catd__name">Otros</span>
+          <span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body">
+          <div class="cat-items">
+            <a class="ci" href="https://gt.siman.com/muebles/muebles-para-cocina" target="_blank" rel="noopener">Cocina<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/muebles/mueble-de-exterior" target="_blank" rel="noopener">Exterior<i class="ph ph-arrow-up-right"></i></a>
+            <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Linea Ashley<i class="ph ph-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── CEMACO ─── -->
+  <article class="store rv" style="--sc:#2E9958;--scr:46,153,88">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.cemaco.com&size=128"
+          alt="Cemaco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">C</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Cemaco</div>
+        <div class="store__meta">
+          <span class="store__type">Ferreteria y hogar</span>
+          <a class="store__url-badge" href="https://www.cemaco.com/c-muebles" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>cemaco.com
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q24&ndash;Q12,199</span>
+        <span class="store__price-usd">$3&ndash;$1,584</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q24&ndash;Q12,199</span><span class="usd">/ $3&ndash;$1,584</span>
+      </div>
+      <p class="store__desc">Lider en mejoras del hogar desde 1977. 17+ tiendas en la ciudad. Marcas Zmobili, Acomodel e Intap. Parqueo gratis en la mayoria de sucursales.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Cemaco+Plaza+Proceres+Zona+10+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Plaza Z10 — Blvd Proceres</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Cemaco+Plaza+Proceres+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Cemaco+Peri+Roosevelt+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Peri-Roosevelt Z7</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Cemaco+Portales+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Portales Z17</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Cemaco+Cayala+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Cayala Z16</a>
+        <a class="loc" href="https://www.cemaco.com/tiendas" target="_blank" rel="noopener"><i class="ph ph-buildings"></i>Todas las sucursales</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/sofas-y-sillones" target="_blank" rel="noopener">
+          <img src="https://cemacogt.vtexassets.com/arquivos/ids/391854/963175_1.jpg" alt="Sofas" loading="lazy"><span class="gi-l">Sofas</span></a>
+        <a class="gi" href="https://www.cemaco.com/c-muebles/sala-y-comedor/juego-de-comedor" target="_blank" rel="noopener">
+          <img src="https://cemacogt.vtexassets.com/arquivos/ids/2927642/1164081_1.jpg" alt="Comedor" loading="lazy"><span class="gi-l">Comedor</span></a>
+        <a class="gi" href="https://www.cemaco.com/muebles/muebles-de-dormitorio/camas" target="_blank" rel="noopener">
+          <img src="https://cemacogt.vtexassets.com/arquivos/ids/3098264/1072360_1.jpg" alt="Camas" loading="lazy"><span class="gi-l">Camas</span></a>
+        <a class="gi" href="https://www.cemaco.com/muebles/muebles-de-oficina" target="_blank" rel="noopener">
+          <img src="https://cemacogt.vtexassets.com/arquivos/ids/2899766/1154659_1.jpg" alt="Oficina" loading="lazy"><span class="gi-l">Oficina</span></a>
+        <a class="gi" href="https://www.cemaco.com/muebles/muebles-de-dormitorio/closets" target="_blank" rel="noopener">
+          <img src="https://cemacogt.vtexassets.com/arquivos/ids/2861474/1134308_1.jpg" alt="Closets" loading="lazy"><span class="gi-l">Closets</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-couch"></i></span>
+          <span class="catd__name">Sala</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/sofas-y-sillones" target="_blank" rel="noopener">Sofas y sillones<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/sofas-y-sillones" target="_blank" rel="noopener">Sofa-cama<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/mesas" target="_blank" rel="noopener">Mesas auxiliares<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor" target="_blank" rel="noopener">Sillas de sala<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q199&ndash;Q7,499 &middot; $26&ndash;$974</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-fork-knife"></i></span>
+          <span class="catd__name">Comedor</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.cemaco.com/c-muebles/sala-y-comedor/juego-de-comedor" target="_blank" rel="noopener">Juego de comedor<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor" target="_blank" rel="noopener">Sillas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/mesas" target="_blank" rel="noopener">Mesas<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q99&ndash;Q1,999 &middot; $13&ndash;$260</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-bed"></i></span>
+          <span class="catd__name">Dormitorio</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-dormitorio/camas" target="_blank" rel="noopener">Camas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-dormitorio/armarios-y-gaveteros" target="_blank" rel="noopener">Gaveteros y armarios<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-dormitorio/closets" target="_blank" rel="noopener">Closets<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/c-dormitorio" target="_blank" rel="noopener">Colchones<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-briefcase"></i></span>
+          <span class="catd__name">Oficina y otros</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.cemaco.com/muebles/muebles-de-oficina" target="_blank" rel="noopener">Oficina<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/c-muebles" target="_blank" rel="noopener">Cocina<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/c-muebles" target="_blank" rel="noopener">Exterior<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.cemaco.com/c-muebles" target="_blank" rel="noopener">Ninos<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── KALEA ─── -->
+  <article class="store rv" style="--sc:#C88A50;--scr:200,138,80">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://kalea.com.gt&size=128"
+          alt="Kalea" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">K</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Kalea</div>
+        <div class="store__meta">
+          <span class="store__type">Muebleria especializada</span>
+          <a class="store__url-badge" href="https://kalea.com.gt/" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>kalea.com.gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q595&ndash;Q15,000+</span>
+        <span class="store__price-usd">$77&ndash;$1,948+</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q595&ndash;Q15,000+</span><span class="usd">/ $77&ndash;$1,948+</span>
+      </div>
+      <p class="store__desc">4,000+ productos con diseno escandinavo y contemporaneo desde 1998. Garantia de 1 ano. Trueque activo: 40% descuento al entregar mueble usado. Asesoria de interiores en tienda.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Kalea+Diagonal+6+Zona+10+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Diagonal 6 Z10</a>
+        <a class="loc loc-w" href="https://waze.com/ul/h9fxeh3p60" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Kalea+Paseo+Miraflores+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Paseo Miraflores Z11</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Kalea+Deco+City+Fraijanes+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Deco City Km 22.5</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Kalea+Escala+Santa+Catarina+Pinula" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Escala Km 14.5</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Kalea+Spazio+Boulevard+Landivar+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Spazio Blvd Landivar</a>
+        <a class="loc" href="https://kalea.com.gt/pages/tiendas" target="_blank" rel="noopener"><i class="ph ph-buildings"></i>Ver todas</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://kalea.com.gt/collections/sofas" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0571/2835/3959/files/BA1854.jpg?v=1774268849" alt="Sala" loading="lazy"><span class="gi-l">Sala</span></a>
+        <a class="gi" href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0571/2835/3959/files/CA1425_9f1a5094-cf1c-4e6a-96fd-ebf8f13fd367.jpg?v=1774264464" alt="Comedor" loading="lazy"><span class="gi-l">Comedor</span></a>
+        <a class="gi" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0571/2835/3959/files/AA1141_f0684c3d-d9b4-40b7-accf-c089d93e9738.jpg?v=1774270364" alt="Dormitorio" loading="lazy"><span class="gi-l">Dormitorio</span></a>
+        <a class="gi" href="https://kalea.com.gt/collections/oficina" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0571/2835/3959/files/JB1421.jpg?v=1774253705" alt="Oficina" loading="lazy"><span class="gi-l">Oficina</span></a>
+        <a class="gi" href="https://kalea.com.gt/collections/terraza" target="_blank" rel="noopener">
+          <img src="https://cdn.shopify.com/s/files/1/0571/2835/3959/files/HH1110_31f5fc6a-bbff-48d6-9120-c928c32785ae.jpg?v=1774256881" alt="Terraza" loading="lazy"><span class="gi-l">Terraza</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-couch"></i></span>
+          <span class="catd__name">Sala</span><span class="catd__count">7 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://kalea.com.gt/collections/sofas" target="_blank" rel="noopener">Sofas y sillones<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/sofas" target="_blank" rel="noopener">Sofacamas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/sofas" target="_blank" rel="noopener">Esquineros<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/productos/salas.html" target="_blank" rel="noopener">Mesas de centro<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/productos/salas.html" target="_blank" rel="noopener">Muebles TV<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/productos/salas.html" target="_blank" rel="noopener">Bean bags<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/productos/salas.html" target="_blank" rel="noopener">Sillas de acento<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-fork-knife"></i></span>
+          <span class="catd__name">Comedor</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener">Mesas de comedor<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener">Sillas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener">Trinchantes y consolas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener">Butacos<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__icon"><i class="ph ph-bed"></i></summary>
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-bed"></i></span>
+          <span class="catd__name">Dormitorio</span><span class="catd__count">5 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">Camas matrimonial<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">Camas Queen<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">Camas King<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">Mesas de noche<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener">Gaveteros y closets<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q595&ndash;Q15,000+ &middot; $77&ndash;$1,948+</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-briefcase"></i></span>
+          <span class="catd__name">Oficina y terraza</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://kalea.com.gt/collections/oficina" target="_blank" rel="noopener">Escritorios<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/oficina" target="_blank" rel="noopener">Sillas ergonomicas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/oficina" target="_blank" rel="noopener">Libreras<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://kalea.com.gt/collections/terraza" target="_blank" rel="noopener">Muebles de terraza<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── TUCO ─── -->
+  <article class="store rv" style="--sc:#D4432A;--scr:212,67,42">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.tuco.com.gt&size=128"
+          alt="Tuco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">T</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Tuco</div>
+        <div class="store__meta">
+          <span class="store__type">Muebleria accesible</span>
+          <a class="store__url-badge" href="https://www.tuco.com.gt/" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>tuco.com.gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q389&ndash;Q11,999</span>
+        <span class="store__price-usd">$51&ndash;$1,558</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q389&ndash;Q11,999</span><span class="usd">/ $51&ndash;$1,558</span>
+      </div>
+      <p class="store__desc">Los precios de entrada mas bajos del mercado. Sofacamas desde Q899 (~$117). Venta en linea con envio a todo el pais. Primera opcion para apartamentos y primera vivienda.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Tuco+muebles+Guatemala+City" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Zona 14 — 10av y 12calle</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Tuco+Muebles+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc" href="https://www.tuco.com.gt/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Compra en linea — envio nacional</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://www.tuco.com.gt/productos.asp?ct=3" target="_blank" rel="noopener">
+          <img src="https://www.tuco.com.gt/uploadimg/productos/1018788.jpg" alt="Sala" loading="lazy"><span class="gi-l">Sala</span></a>
+        <a class="gi" href="https://www.tuco.com.gt/productos.asp?ct=2" target="_blank" rel="noopener">
+          <img src="https://www.tuco.com.gt/uploadimg/productos/1021047.jpg" alt="Comedor" loading="lazy"><span class="gi-l">Comedor</span></a>
+        <a class="gi" href="https://www.tuco.com.gt/productos.asp?ct=1" target="_blank" rel="noopener">
+          <img src="https://www.tuco.com.gt/uploadimg/productos/1014805.jpg" alt="Dormitorio" loading="lazy"><span class="gi-l">Dormitorio</span></a>
+        <a class="gi" href="https://www.tuco.com.gt/productos.asp?ct=4" target="_blank" rel="noopener">
+          <img src="https://www.tuco.com.gt/uploadimg/productos/001500655.jpg" alt="Exterior" loading="lazy"><span class="gi-l">Exterior</span></a>
+        <a class="gi" href="https://www.tuco.com.gt/productos.asp?ct=6" target="_blank" rel="noopener">
+          <img src="https://www.tuco.com.gt/uploadimg/productos/001502572.jpg" alt="Oficina" loading="lazy"><span class="gi-l">Oficina</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-couch"></i></span>
+          <span class="catd__name">Sala</span><span class="catd__count">5 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=3" target="_blank" rel="noopener">Sofas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=3" target="_blank" rel="noopener">Sofacamas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=3&sc=14" target="_blank" rel="noopener">Sillones<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=3&sc=107" target="_blank" rel="noopener">Gabinetes<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=3" target="_blank" rel="noopener">Muebles TV<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q389&ndash;Q11,999 &middot; $51&ndash;$1,558</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-fork-knife"></i></span>
+          <span class="catd__name">Comedor</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=2" target="_blank" rel="noopener">Mesas y sillas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=2" target="_blank" rel="noopener">Combos mesa+sillas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=2" target="_blank" rel="noopener">Bufeteras y vitrinas<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-bed"></i></span>
+          <span class="catd__name">Dormitorio y exterior</span><span class="catd__count">5 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=1" target="_blank" rel="noopener">Camastrones<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=1" target="_blank" rel="noopener">Comodas con espejo<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=1" target="_blank" rel="noopener">Closets<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=4" target="_blank" rel="noopener">Exterior y jardin<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.tuco.com.gt/productos.asp?ct=6" target="_blank" rel="noopener">Oficina<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── ASHLEY ─── -->
+  <article class="store rv" style="--sc:#A03030;--scr:160,48,48">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.ashleyfurniture.com&size=128"
+          alt="Ashley" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">Ash</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Ashley Furniture</div>
+        <div class="store__meta">
+          <span class="store__type">Premium &middot; Marca #1 EE.UU.</span>
+          <a class="store__url-badge" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>via Siman
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q799&ndash;Q6,299+</span>
+        <span class="store__price-usd">$104&ndash;$818+</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q799&ndash;Q6,299+</span><span class="usd">/ $104&ndash;$818+</span>
+      </div>
+      <p class="store__desc">La marca #1 de fabricantes de muebles en EE.UU. Solo tienda fisica en Guatemala. Disponible en Siman (Home Furniture). Sucursales en Majadas Zona 11 y Pradera Xela.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://stores.ashleyfurniture.com/store/gt/guatemala/las-majadas/9000130121/" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Majadas — Z11 (pagina oficial)</a>
+        <a class="loc loc-w" href="https://waze.com/ul?ll=14.6009,-90.5481&navigate=yes&zoom=17" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze Majadas</a>
+        <a class="loc loc-g" href="https://stores.ashleyfurniture.com/store/gt/guatemala/quezaltenango/9000027247/" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Pradera Xela (pagina oficial)</a>
+        <a class="loc" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener"><i class="ph ph-shopping-bag"></i>Home Furniture en Siman</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/6784987/104506041_1_AMBIENTADA.jpg" alt="Sala" loading="lazy"><span class="gi-l">Sala</span></a>
+        <a class="gi" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/6845239/104506063_1_AMBIENTADA.jpg" alt="Comedor" loading="lazy"><span class="gi-l">Comedor</span></a>
+        <a class="gi" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/7569981/104780081-IA.jpg" alt="Dormitorio" loading="lazy"><span class="gi-l">Dormitorio</span></a>
+        <a class="gi" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">
+          <img src="https://siman.vtexassets.com/arquivos/ids/6784877/104506051_1_AMBIENTADA.jpg" alt="Decoracion" loading="lazy"><span class="gi-l">Decoracion</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-couch"></i></span>
+          <span class="catd__name">Sala y comedor</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Salas completas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Sofas premium<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Centros de entretenimiento<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Juegos de comedor<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">$104&ndash;$818+ USD</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-bed"></i></span>
+          <span class="catd__name">Dormitorio y decoracion</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Dormitorios completos<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Colchones<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Alfombras<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://gt.siman.com/home-furniture" target="_blank" rel="noopener">Accesorios<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── SEARS ─── -->
+  <article class="store rv" style="--sc:#2458A8;--scr:36,88,168">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://sears.com.gt&size=128"
+          alt="Sears" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">Se</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Sears Guatemala</div>
+        <div class="store__meta">
+          <span class="store__type">Depto. &middot; Sin membresia</span>
+          <a class="store__url-badge" href="https://sears.com.gt/" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>sears.com.gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Jardin ref.</span>
+        <span class="store__price-range">Q1,995+</span>
+        <span class="store__price-usd">$259+</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Ref.</span><span class="val">Q1,995+</span><span class="usd">/ $259+</span>
+      </div>
+      <p class="store__desc">Tienda de departamentos sin membresia. Fuerte en linea blanca, colchones y articulos del hogar. 2 sucursales en Guatemala.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Sears+Majadas+Zona+11+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Majadas Z11</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Sears+Majadas+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Sears+Pradera+Xela+Quetzaltenango" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Pradera Xela</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">
+          <img src="https://sears.com.gt/wp-content/uploads/imgSears/428574.jpg" alt="SET DE JARDIN 2 SILL" loading="lazy"><span class="gi-l">SET DE JARDIN 2 SILL</span></a>
+        <a class="gi" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">
+          <img src="https://sears.com.gt/wp-content/uploads/imgSears/428573.jpg" alt="SET DE COMEDOR PARA " loading="lazy"><span class="gi-l">SET DE COMEDOR PARA </span></a>
+        <a class="gi" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">
+          <img src="https://sears.com.gt/wp-content/uploads/imgSears/428486.jpg" alt="SET DE JARDIN MESA Y" loading="lazy"><span class="gi-l">SET DE JARDIN MESA Y</span></a>
+        <a class="gi" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">
+          <img src="https://sears.com.gt/wp-content/uploads/imgSears/428509.jpg" alt="SET DE COMEDOR PARA " loading="lazy"><span class="gi-l">SET DE COMEDOR PARA </span></a>
+        <a class="gi" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">
+          <img src="https://sears.com.gt/wp-content/uploads/imgSears/428487.jpg" alt="SILLÓN EXTERIOR FORM" loading="lazy"><span class="gi-l">SILLÓN EXTERIOR FORM</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-house"></i></span>
+          <span class="catd__name">Hogar y muebles</span><span class="catd__count">5 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://sears.com.gt/product-category/hogar/dormitorio/" target="_blank" rel="noopener">Dormitorio<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener">Muebles<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/product-category/hogar/" target="_blank" rel="noopener">Cocina y mesa<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/product-category/hogar/" target="_blank" rel="noopener">Blancos<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/product-category/hogar/" target="_blank" rel="noopener">Colchones<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-dots-three"></i></span>
+          <span class="catd__name">Otros departamentos</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://sears.com.gt/" target="_blank" rel="noopener">Linea blanca<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/" target="_blank" rel="noopener">Deportes y fitness<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/" target="_blank" rel="noopener">Herramientas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://sears.com.gt/product-category/bebes-2/muebles-bebes-accesorios/" target="_blank" rel="noopener">Bebes y ninos<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── MAX ─── -->
+  <article class="store rv" style="--sc:#777;--scr:119,119,119">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.max.com.gt&size=128"
+          alt="MAX" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">MAX</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">MAX</div>
+        <div class="store__meta">
+          <span class="store__type">Marketplace &middot; 200+ puntos</span>
+          <a class="store__url-badge" href="https://www.max.com.gt/hogar/muebles" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>max.com.gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Entrega</span>
+        <span class="store__price-range">&lt; 48 h</span>
+        <span class="store__price-usd">200+ puntos</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <p class="store__desc">Marketplace lanzado agosto 2025 con 15,000+ productos. Muebles Capriva y Tuco. Distribuidor oficial LG en Guatemala (Distelsa). Entrega en menos de 48 horas.</p>
+      <div class="locs">
+        <a class="loc" href="https://www.max.com.gt/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Compra en linea</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Tiendas+MAX+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>200+ puntos de retiro</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://www.max.com.gt/hogar/muebles" target="_blank" rel="noopener">
+          <img src="https://backoffice.max.com.gt/media/catalog/product/2/4/241eeb69e742b513.jpg" alt="Muebles" loading="lazy"><span class="gi-l">Muebles</span></a>
+        <a class="gi" href="https://www.max.com.gt/" target="_blank" rel="noopener">
+          <img src="https://backoffice.max.com.gt/media/catalog/product/7/m/7mwet4027hw.jpg" alt="Pantallas" loading="lazy"><span class="gi-l">Pantallas</span></a>
+        <a class="gi" href="https://www.max.com.gt/" target="_blank" rel="noopener">
+          <img src="https://backoffice.max.com.gt/media/catalog/product/7/m/7mwed1800em_2.jpg" alt="Lavanderia" loading="lazy"><span class="gi-l">Lavanderia</span></a>
+        <a class="gi" href="https://www.max.com.gt/" target="_blank" rel="noopener">
+          <img src="https://backoffice.max.com.gt/media/catalog/product/3/f/3f4f9751d0bf0f13.jpg" alt="Refrigeracion" loading="lazy"><span class="gi-l">Refrigeracion</span></a>
+        <a class="gi" href="https://www.max.com.gt/hogar" target="_blank" rel="noopener">
+          <img src="https://backoffice.max.com.gt/media/catalog/product/d/3/d397f6327418e625.jpg" alt="Hogar" loading="lazy"><span class="gi-l">Hogar</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-house"></i></span>
+          <span class="catd__name">Muebles y hogar</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.max.com.gt/hogar/muebles" target="_blank" rel="noopener">Muebles Capriva y Tuco<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.max.com.gt/hogar" target="_blank" rel="noopener">Camas y accesorios<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.max.com.gt/hogar" target="_blank" rel="noopener">Oficina en casa<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.max.com.gt/hogar" target="_blank" rel="noopener">Decoracion<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-lightning"></i></span>
+          <span class="catd__name">Electrodomesticos</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.max.com.gt/" target="_blank" rel="noopener">Refrigeracion LG / Samsung<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.max.com.gt/" target="_blank" rel="noopener">Lavanderia<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.max.com.gt/" target="_blank" rel="noopener">Pantallas TV<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+</section>
+
+
+<!-- ═══════════ ELECTRODOMESTICOS ═══════════ -->
+<section id="electro">
+  <div class="sh rv">
+    <span class="sh-n">02</span>
+    <h2 class="sh-t">Electrodomesticos Oficiales</h2>
+    <span class="sh-s">2 Marcas</span>
+  </div>
+
+  <!-- ─── SAMSUNG ─── -->
+  <article class="store rv" style="--sc:#1E3FC4;--scr:30,63,196">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://samsung.com&size=128"
+          alt="Samsung" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">SAM</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">Samsung Guatemala</div>
+        <div class="store__meta">
+          <span class="store__type">Tienda oficial</span>
+          <a class="store__url-badge" href="https://shop.samsung.com/latin/cac/gt/" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>shop.samsung.com/gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q799&ndash;Q30,999+</span>
+        <span class="store__price-usd">$104&ndash;$4,025+</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q799&ndash;Q30,999+</span><span class="usd">/ $104&ndash;$4,025+</span>
+      </div>
+      <p class="store__desc">Portafolio completo Bespoke Home y Galaxy AI. Hasta 36 cuotas sin intereses. Instalacion basica gratuita en linea blanca seleccionada vigente hasta marzo 2026. Tienda fisica en Oakland Mall.</p>
+      <div class="locs">
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Samsung+Store+Oakland+Mall+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>Samsung Store — Oakland Mall Z10</a>
+        <a class="loc loc-w" href="https://waze.com/ul?q=Samsung+Store+Oakland+Mall+Guatemala&navigate=yes" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Waze</a>
+        <a class="loc" href="https://shop.samsung.com/latin/cac/gt/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Tienda oficial en linea</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener">
+          <img src="https://shop.samsung.com/latin/cac/pub/media/catalog/product/q/m/qmc_001_front_black_thumb_3.png" alt="Televisores" loading="lazy"><span class="gi-l">Televisores</span></a>
+        <a class="gi" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener">
+          <img src="https://shop.samsung.com/latin/cac/pub/media/catalog/product/r/f/rf29db9950qdem_001_front_stainless-steel_thumb_1_4.png" alt="Refrigeradoras" loading="lazy"><span class="gi-l">Refrigeradoras</span></a>
+        <a class="gi" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado/lavadoras.html" target="_blank" rel="noopener">
+          <img src="https://shop.samsung.com/latin/cac/pub/media/catalog/product/w/d/wd26fb8690beax_001_front_greige_thumb.png" alt="Lavanderia" loading="lazy"><span class="gi-l">Lavanderia</span></a>
+        <a class="gi" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home/bespoke-estufas.html" target="_blank" rel="noopener">
+          <img src="https://shop.samsung.com/latin/cac/pub/media/catalog/product/n/s/nsg6db850012ax_001_front_clean-white_thumb_.png" alt="Estufas" loading="lazy"><span class="gi-l">Estufas</span></a>
+        <a class="gi" href="https://shop.samsung.com/latin/cac/gt/shop/smartphones.html" target="_blank" rel="noopener">
+          <img src="https://shop.samsung.com/latin/cac/pub/media/catalog/product/m/3/m3_set-cut-all_01_thumb_3.png" alt="Galaxy" loading="lazy"><span class="gi-l">Galaxy</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-television"></i></span>
+          <span class="catd__name">Televisores</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener">Crystal UHD 4K<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener">QLED 4K<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener">OLED 4K<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener">The Frame<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q3,999&ndash;Q30,999 &middot; $519&ndash;$4,025</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-snowflake"></i></span>
+          <span class="catd__name">Refrigeradoras Bespoke</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener">French Door 29 pies<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener">Family Hub AI<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener">Side by Side<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener">T-Style<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q9,699&ndash;Q30,999 &middot; $1,260&ndash;$4,025</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-washing-machine"></i></span>
+          <span class="catd__name">Lavanderia</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado/lavadoras.html" target="_blank" rel="noopener">Lavadoras carga frontal<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado/lavadoras.html" target="_blank" rel="noopener">Lavadoras carga superior<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado.html" target="_blank" rel="noopener">Secadoras electricas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado.html" target="_blank" rel="noopener">Combos apilables<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q2,999&ndash;Q22,999 &middot; $390&ndash;$2,987</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-flame"></i></span>
+          <span class="catd__name">Cocina y clima</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home/bespoke-estufas.html" target="_blank" rel="noopener">Estufas Bespoke 5 quemadores<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos.html" target="_blank" rel="noopener">Microondas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/soluciones-de-aire.html" target="_blank" rel="noopener">Aires WindFree &amp; Bespoke AI<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q4,699&ndash;Q14,399 &middot; $610&ndash;$1,870</span>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-device-mobile"></i></span>
+          <span class="catd__name">Galaxy y wearables</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/smartphones.html" target="_blank" rel="noopener">Galaxy S25 Ultra<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/smartphones.html" target="_blank" rel="noopener">Galaxy Z Fold / Flip<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/wearables.html" target="_blank" rel="noopener">Galaxy Watch<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://shop.samsung.com/latin/cac/gt/shop/tablets.html" target="_blank" rel="noopener">Galaxy Tab<i class="ph ph-arrow-up-right"></i></a>
+          <span class="ci-price">Q799&ndash;Q12,999+ &middot; $104&ndash;$1,688+</span>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+
+  <!-- ─── LG ─── -->
+  <article class="store rv" style="--sc:#C8001E;--scr:200,0,30">
+    <div class="store__bar">
+      <div class="store__logo-cell">
+        <img class="store__logo-img"
+          src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://lg.com&size=128"
+          alt="LG" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="store__wm" style="display:none">LG</div>
+      </div>
+      <div class="store__id">
+        <div class="store__name">LG Shop Guatemala</div>
+        <div class="store__meta">
+          <span class="store__type">Tienda oficial online &middot; Dic. 2025</span>
+          <a class="store__url-badge" href="https://www.lgshop.com.gt/" target="_blank" rel="noopener">
+            <i class="ph ph-arrow-up-right" style="font-size:9px"></i>lgshop.com.gt
+          </a>
+        </div>
+      </div>
+      <div class="store__price">
+        <span class="store__price-lbl">Rango</span>
+        <span class="store__price-range">Q346&ndash;Q25,000+</span>
+        <span class="store__price-usd">$45&ndash;$3,247+</span>
+      </div>
+    </div>
+    <div class="store__body">
+      <div class="store__price-mobile">
+        <span class="lbl">Rango</span><span class="val">Q346&ndash;Q25,000+</span><span class="usd">/ $45&ndash;$3,247+</span>
+      </div>
+      <p class="store__desc">TV OLED #1 del mundo por 11 anos consecutivos. Tienda oficial lanzada diciembre 2025. Portafolio completo directo al consumidor. Tambien en MAX (Distelsa) y Siman.</p>
+      <div class="locs">
+        <a class="loc" href="https://www.lgshop.com.gt/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>lgshop.com.gt — tienda oficial</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/MAX+Guatemala+LG" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>En MAX — 200+ tiendas</a>
+        <a class="loc loc-g" href="https://www.google.com/maps/search/Siman+Guatemala" target="_blank" rel="noopener"><i class="ph ph-map-pin-simple"></i>En Siman Guatemala</a>
+      </div>
+      <div class="gal-hd">Galeria</div>
+      <div class="gallery">
+        <a class="gi" href="https://www.lgshop.com.gt/televisores" target="_blank" rel="noopener">
+          <img src="https://lgshopghq.vtexassets.com/arquivos/ids/157591/55NANO80ASA-1.jpg" alt="OLED TV" loading="lazy"><span class="gi-l">OLED TV</span></a>
+        <a class="gi" href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener">
+          <img src="https://lgshopghq.vtexassets.com/arquivos/ids/157305/VF25LNIBB---1.jpg" alt="InstaView" loading="lazy"><span class="gi-l">InstaView</span></a>
+        <a class="gi" href="https://www.lgshop.com.gt/washing" target="_blank" rel="noopener">
+          <img src="https://lgshopghq.vteximg.com.br/arquivos/ids/157247/VX122C1-1.jpg?v=639021351365330000" alt="TWINWash" loading="lazy"><span class="gi-l">TWINWash</span></a>
+        <a class="gi" href="https://www.lgshop.com.gt/climatizacion" target="_blank" rel="noopener">
+          <img src="https://lgshopghq.vteximg.com.br/arquivos/ids/157247/VX122C1-1.jpg?v=639021351365330000" alt="Climatizacion" loading="lazy"><span class="gi-l">Climatizacion</span></a>
+      </div>
+    </div>
+    <div class="catdrawers">
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-television"></i></span>
+          <span class="catd__name">TV y audio</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.lgshop.com.gt/televisores" target="_blank" rel="noopener">OLED TV<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/tv" target="_blank" rel="noopener">QNED / NanoCell<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/" target="_blank" rel="noopener">Soundbars<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-snowflake"></i></span>
+          <span class="catd__name">Refrigeradoras</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener">InstaView Door-in-Door<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener">French Door<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener">Objet Collection<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener">Craft Ice<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-washing-machine"></i></span>
+          <span class="catd__name">Lavanderia</span><span class="catd__count">3 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.lgshop.com.gt/washing" target="_blank" rel="noopener">TWINWash doble carga<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/washing" target="_blank" rel="noopener">Lavadora + Secadora combo<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/washing" target="_blank" rel="noopener">Secadoras AI DD<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+      <details class="catd">
+        <summary class="catd__trigger">
+          <span class="catd__icon"><i class="ph ph-flame"></i></span>
+          <span class="catd__name">Cocina y clima</span><span class="catd__count">4 items</span>
+          <span class="catd__arrow"><i class="ph ph-caret-down"></i></span>
+        </summary>
+        <div class="catd__body"><div class="cat-items">
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca/estufas" target="_blank" rel="noopener">Estufas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca" target="_blank" rel="noopener">Microondas<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/climatizacion" target="_blank" rel="noopener">Aires acondicionados inverter<i class="ph ph-arrow-up-right"></i></a>
+          <a class="ci" href="https://www.lgshop.com.gt/linea-blanca" target="_blank" rel="noopener">Lavavajillas<i class="ph ph-arrow-up-right"></i></a>
+        </div></div>
+      </details>
+    </div>
+    <div class="store__foot"></div>
+  </article>
+</section>
+
+
+<!-- ═══════════ COMPARATIVA ═══════════ -->
+<section id="compare" style="padding:44px 0">
+  <div class="sh rv">
+    <span class="sh-n">03</span>
+    <h2 class="sh-t">Comparativa de Precios</h2>
+    <span class="sh-s">Q &amp; USD</span>
+  </div>
+  <div style="height:20px"></div>
+
+  <!-- MOBILE: cards -->
+  <div class="compare-cards rv">
+    <div class="ccard" style="--cc:#3E72D4">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Siman</div>
+        <div class="ccard__prices"><span class="ccard__q">Q79&ndash;Q40,399</span><span class="ccard__usd">$10&ndash;$5,247</span></div>
+        <div class="ccard__tags"><span class="ctag">Sala</span><span class="ctag">Comedor</span><span class="ctag">Dormitorio</span><span class="ctag">Colchones</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#2E9958">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Cemaco</div>
+        <div class="ccard__prices"><span class="ccard__q">Q24&ndash;Q12,199</span><span class="ccard__usd">$3&ndash;$1,584</span></div>
+        <div class="ccard__tags"><span class="ctag">Sala</span><span class="ctag">Comedor</span><span class="ctag">Dormitorio</span><span class="ctag">Oficina</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#C88A50">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Kalea</div>
+        <div class="ccard__prices"><span class="ccard__q">Q595&ndash;Q15,000+</span><span class="ccard__usd">$77&ndash;$1,948+</span></div>
+        <div class="ccard__tags"><span class="ctag">Sala</span><span class="ctag">Comedor</span><span class="ctag">Dormitorio</span><span class="ctag">Oficina</span><span class="ctag">Terraza</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#D4432A">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Tuco</div>
+        <div class="ccard__prices"><span class="ccard__q">Q389&ndash;Q11,999</span><span class="ccard__usd">$51&ndash;$1,558</span></div>
+        <div class="ccard__tags"><span class="ctag">Sala</span><span class="ctag">Comedor</span><span class="ctag">Dormitorio</span><span class="ctag">Exterior</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#A03030">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Ashley</div>
+        <div class="ccard__prices"><span class="ccard__q">Q799&ndash;Q6,299+</span><span class="ccard__usd">$104&ndash;$818+</span></div>
+        <div class="ccard__tags"><span class="ctag">Sala premium</span><span class="ctag">Comedor</span><span class="ctag">Dormitorio</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#2458A8">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Sears</div>
+        <div class="ccard__prices"><span class="ccard__q">Q1,995+</span><span class="ccard__usd">$259+</span></div>
+        <div class="ccard__tags"><span class="ctag">Hogar</span><span class="ctag">Linea blanca</span><span class="ctag">Colchones</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#777">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">MAX</div>
+        <div class="ccard__prices"><span class="ccard__q">Variable</span><span class="ccard__usd">Variable</span></div>
+        <div class="ccard__tags"><span class="ctag">Muebles</span><span class="ctag">Electro LG/Sam</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#1E3FC4">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">Samsung</div>
+        <div class="ccard__prices"><span class="ccard__q">Q799&ndash;Q30,999+</span><span class="ccard__usd">$104&ndash;$4,025+</span></div>
+        <div class="ccard__tags"><span class="ctag">TV</span><span class="ctag">Refri</span><span class="ctag">Lavado</span><span class="ctag">Estufas</span><span class="ctag">Galaxy</span></div>
+      </div>
+    </div>
+    <div class="ccard" style="--cc:#C8001E">
+      <div class="ccard__dot-col"></div>
+      <div class="ccard__inner">
+        <div class="ccard__name">LG Shop</div>
+        <div class="ccard__prices"><span class="ccard__q">Q346&ndash;Q25,000+</span><span class="ccard__usd">$45&ndash;$3,247+</span></div>
+        <div class="ccard__tags"><span class="ctag">TV OLED</span><span class="ctag">Refri</span><span class="ctag">Lavado</span><span class="ctag">Clima</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP: full table -->
+  <div class="compare-table-wrap rv">
+    <table>
+      <thead>
+        <tr>
+          <th>Tienda</th>
+          <th>Sala</th>
+          <th>Comedor</th>
+          <th>Dormitorio</th>
+          <th>Electro</th>
+          <th>Min. (Q)</th>
+          <th class="th-usd">Min. (USD)</th>
+          <th>Max. (Q)</th>
+          <th class="th-usd">Max. (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#3E72D4"></span>Siman</div></td>
+          <td><span class="tc">Sofas</span><span class="tc">Juegos</span><span class="tc">Reclinables</span></td>
+          <td><span class="tc">Juegos</span><span class="tc">Chineros</span></td>
+          <td><span class="tc">Recamaras</span><span class="tc">Gaveteros</span></td>
+          <td><span class="tcn">—</span></td>
+          <td class="tdp" style="color:#3E72D4">Q79</td>
+          <td class="tdpu">$10</td>
+          <td class="tdp" style="color:#3E72D4">Q40,399</td>
+          <td class="tdpu">$5,247</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#2E9958"></span>Cemaco</div></td>
+          <td><span class="tc">Sofas</span><span class="tc">Sofa-cama</span></td>
+          <td><span class="tc">Juegos</span><span class="tc">Sillas</span></td>
+          <td><span class="tc">Camas</span><span class="tc">Closets</span></td>
+          <td><span class="tcn">—</span></td>
+          <td class="tdp" style="color:#2E9958">Q24</td>
+          <td class="tdpu">$3</td>
+          <td class="tdp" style="color:#2E9958">Q12,199</td>
+          <td class="tdpu">$1,584</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#C88A50"></span>Kalea</div></td>
+          <td><span class="tc">Sofas</span><span class="tc">Esquineros</span><span class="tc">Beanbags</span></td>
+          <td><span class="tc">Mesas</span><span class="tc">Trinchantes</span></td>
+          <td><span class="tc">Camas Q/K/M</span><span class="tc">Gaveteros</span></td>
+          <td><span class="tcn">—</span></td>
+          <td class="tdp" style="color:#C88A50">Q595</td>
+          <td class="tdpu">$77</td>
+          <td class="tdp" style="color:#C88A50">Q15,000+</td>
+          <td class="tdpu">$1,948+</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#D4432A"></span>Tuco</div></td>
+          <td><span class="tc">Sofas</span><span class="tc">Sillones</span><span class="tc">Sofacamas</span></td>
+          <td><span class="tc">Mesas</span><span class="tc">Combos</span></td>
+          <td><span class="tc">Camastrones</span><span class="tc">Closets</span></td>
+          <td><span class="tcn">—</span></td>
+          <td class="tdp" style="color:#D4432A">Q389</td>
+          <td class="tdpu">$51</td>
+          <td class="tdp" style="color:#D4432A">Q11,999</td>
+          <td class="tdpu">$1,558</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#A03030"></span>Ashley</div></td>
+          <td><span class="tc">Salas premium</span></td>
+          <td><span class="tc">Juegos</span></td>
+          <td><span class="tc">Dormitorios</span><span class="tc">Colchones</span></td>
+          <td><span class="tcn">—</span></td>
+          <td class="tdp" style="color:#A03030">Q799</td>
+          <td class="tdpu">$104</td>
+          <td class="tdp" style="color:#A03030">Q6,299+</td>
+          <td class="tdpu">$818+</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#2458A8"></span>Sears</div></td>
+          <td><span class="tc">Sala</span></td>
+          <td><span class="tc">Comedor</span></td>
+          <td><span class="tc">Dormitorio</span><span class="tc">Colchones</span></td>
+          <td><span class="tc">Linea blanca</span></td>
+          <td class="tdp" style="color:#2458A8">Q1,995</td>
+          <td class="tdpu">$259</td>
+          <td class="tdp" style="color:#2458A8">Q2,395+</td>
+          <td class="tdpu">$311+</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#777"></span>MAX</div></td>
+          <td><span class="tc">Muebles</span></td>
+          <td><span class="tc">Comedor</span></td>
+          <td><span class="tc">Camas</span></td>
+          <td><span class="tc">LG / Samsung</span></td>
+          <td class="tdp" style="color:#888">Var.</td>
+          <td class="tdpu">Var.</td>
+          <td class="tdp" style="color:#888">Var.</td>
+          <td class="tdpu">Var.</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#1E3FC4"></span>Samsung</div></td>
+          <td><span class="tc">TV / Audio</span></td>
+          <td><span class="tcn">—</span></td>
+          <td><span class="tcn">—</span></td>
+          <td><span class="tc">TV Refri Lavado Estufas</span></td>
+          <td class="tdp" style="color:#1E3FC4">Q799</td>
+          <td class="tdpu">$104</td>
+          <td class="tdp" style="color:#1E3FC4">Q30,999+</td>
+          <td class="tdpu">$4,025+</td>
+        </tr>
+        <tr>
+          <td><div class="tds"><span class="tdot" style="background:#C8001E"></span>LG Shop</div></td>
+          <td><span class="tc">TV / Audio</span></td>
+          <td><span class="tcn">—</span></td>
+          <td><span class="tcn">—</span></td>
+          <td><span class="tc">TV Refri Lavado Clima</span></td>
+          <td class="tdp" style="color:#C8001E">Q346</td>
+          <td class="tdpu">$45</td>
+          <td class="tdp" style="color:#C8001E">Q25,000+</td>
+          <td class="tdpu">$3,247+</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="padding:10px 16px;font-family:var(--mono);font-size:9px;
+      color:rgba(237,233,222,.2);border-top:1px solid var(--ru);letter-spacing:.5px">
+      Conversion referencial: 1 USD &asymp; Q7.70 &middot; Tipo de cambio puede variar &middot; Verificar precios actuales en cada tienda
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════ QUICK LINKS ═══════════ -->
+<section id="links" style="padding:44px 0">
+  <div class="sh rv"><span class="sh-n">04</span><h2 class="sh-t">Links por Categoria</h2></div>
+  <div style="height:20px"></div>
+  <div class="qg rv">
+    <div class="qc"><div class="qcat">Sala y Sofas</div><ul class="ql">
+      <li><a href="https://gt.siman.com/muebles/salas" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Siman</a></li>
+      <li><a href="https://www.cemaco.com/muebles/muebles-de-sala-y-comedor/sofas-y-sillones" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Cemaco</a></li>
+      <li><a href="https://kalea.com.gt/collections/sofas" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Kalea</a></li>
+      <li><a href="https://www.tuco.com.gt/productos.asp?ct=3" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Tuco</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Comedor</div><ul class="ql">
+      <li><a href="https://gt.siman.com/muebles-y-hogar/comedores" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Siman</a></li>
+      <li><a href="https://www.cemaco.com/c-muebles/sala-y-comedor/juego-de-comedor" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Cemaco</a></li>
+      <li><a href="https://kalea.com.gt/collections/comedor" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Kalea</a></li>
+      <li><a href="https://www.tuco.com.gt/productos.asp?ct=2" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Tuco</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Dormitorio</div><ul class="ql">
+      <li><a href="https://gt.siman.com/muebles/muebles-de-dormitorio" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Siman</a></li>
+      <li><a href="https://www.cemaco.com/muebles/muebles-de-dormitorio/camas" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Cemaco</a></li>
+      <li><a href="https://kalea.com.gt/collections/dormitorio" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Kalea</a></li>
+      <li><a href="https://www.tuco.com.gt/productos.asp?ct=1" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Tuco</a></li>
+      <li><a href="https://sears.com.gt/product-category/hogar/dormitorio/" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Sears</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Oficina</div><ul class="ql">
+      <li><a href="https://kalea.com.gt/collections/oficina" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Kalea</a></li>
+      <li><a href="https://www.tuco.com.gt/productos.asp?ct=6" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Tuco</a></li>
+      <li><a href="https://www.cemaco.com/muebles/muebles-de-oficina" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Cemaco</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Refrigeradoras</div><ul class="ql">
+      <li><a href="https://shop.samsung.com/latin/cac/gt/linea-blanca/bespoke-home.html" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Samsung Bespoke</a></li>
+      <li><a href="https://www.lgshop.com.gt/linea-blanca/refrigeradoras" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>LG InstaView</a></li>
+      <li><a href="https://www.max.com.gt/" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>MAX</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Lavanderia</div><ul class="ql">
+      <li><a href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado/lavadoras.html" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Samsung Lavadoras</a></li>
+      <li><a href="https://shop.samsung.com/latin/cac/gt/shop/electrodomesticos/lavado.html" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Samsung Combos</a></li>
+      <li><a href="https://www.lgshop.com.gt/washing" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>LG TWINWash</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Televisores</div><ul class="ql">
+      <li><a href="https://shop.samsung.com/latin/cac/gt/shop/tv-av/tvs.html" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Samsung TV</a></li>
+      <li><a href="https://www.lgshop.com.gt/televisores" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>LG OLED</a></li>
+      <li><a href="https://www.lgshop.com.gt/tv" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>LG Shop TV</a></li>
+    </ul></div>
+    <div class="qc"><div class="qcat">Exterior</div><ul class="ql">
+      <li><a href="https://www.tuco.com.gt/productos.asp?ct=4" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Tuco</a></li>
+      <li><a href="https://sears.com.gt/product-category/muebles/" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Sears</a></li>
+      <li><a href="https://www.cemaco.com/c-muebles" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Cemaco</a></li>
+      <li><a href="https://kalea.com.gt/collections/terraza" target="_blank" rel="noopener"><i class="ph ph-arrow-right"></i>Kalea</a></li>
+    </ul></div>
+  </div>
+</section>
+
+
+<!-- ═══════════ TIPS ═══════════ -->
+<section id="tips">
+  <div class="sh rv"><span class="sh-n">05</span><h2 class="sh-t">Consejos de Compra</h2></div>
+  <div class="tg rv">
+    <div class="tip"><span class="tn">01</span><div class="tt">Presupuesto ajustado</div><p class="td2">Tuco desde Q389 ($51) y Cemaco desde Q24 ($3). Las entradas mas accesibles para apartamentos y primera vivienda.</p></div>
+    <div class="tip"><span class="tn">02</span><div class="tt">Diseno contemporaneo</div><p class="td2">Kalea: 4,000+ productos, garantia 1 ano, trueque con 40% OFF y asesoria de interiores en sus 5 sucursales.</p></div>
+    <div class="tip"><span class="tn">03</span><div class="tt">Calidad americana</div><p class="td2">Ashley Furniture en Majadas y Pradera Xela. Tambien en Siman (Home Furniture) con Credisiman hasta 36 cuotas.</p></div>
+    <div class="tip"><span class="tn">04</span><div class="tt">Electro oficial</div><p class="td2">Samsung y LG tienen garantia de fabrica y soporte local. LG Shop en lgshop.com.gt activa desde diciembre 2025.</p></div>
+    <div class="tip"><span class="tn">05</span><div class="tt">Samsung: instalacion gratis</div><p class="td2">Instalacion basica gratuita en refri, lavadora, secadora y estufa seleccionadas. Vigente hasta marzo 2026.</p></div>
+    <div class="tip"><span class="tn">06</span><div class="tt">Financiamiento</div><p class="td2">Siman: Credisiman. Samsung: 36 cuotas. MAX: cuotas seleccionadas. Kalea tambien ofrece facilidades. Pregunte en caja.</p></div>
+    <div class="tip"><span class="tn">07</span><div class="tt">Tipo de cambio</div><p class="td2">1 USD &asymp; Q7.70 (referencial marzo 2026). Los precios en dolares son aproximados. Verificar tasa al momento de comprar.</p></div>
+    <div class="tip"><span class="tn">08</span><div class="tt">Verificar antes de ir</div><p class="td2">Precios y disponibilidad cambian sin aviso. Siempre confirmar en el sitio oficial de la tienda antes de desplazarse.</p></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fb">Hogar<br>Guatemala</div>
+  <div class="fm">
+    Actualizado marzo 2026<br>
+    Q / USD (1 USD &asymp; Q7.70)<br>
+    9 tiendas &middot; links verificados<br>
+    Precios referenciales
+  </div>
+</footer>
+
+<nav class="bnav">
+  <a href="#muebles"><i class="ph ph-couch"></i>Muebles</a>
+  <a href="#electro"><i class="ph ph-television"></i>Electro</a>
+  <a href="#compare"><i class="ph ph-table"></i>Precios</a>
+  <a href="#links"><i class="ph ph-list-bullets"></i>Links</a>
+  <a href="#tips"><i class="ph ph-lightbulb"></i>Tips</a>
+</nav>
+
+<script>
+// Burger toggle
+const bg=document.getElementById('bg'),mm=document.getElementById('mm');
+bg.addEventListener('click',()=>document.body.classList.toggle('mo'));
+document.querySelectorAll('.mml').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mo')));
+
+// Close menu on nav link click
+document.querySelectorAll('.nav__link').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('mo')));
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+},{threshold:0.04,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv,.store,.sh').forEach(el=>io.observe(el));
+
+// Logo fallback: if img fails, show wordmark
+document.querySelectorAll('.store__logo-img').forEach(img=>{
+  img.addEventListener('error',function(){
+    this.style.display='none';
+    const wm=this.nextElementSibling;
+    if(wm)wm.style.display='block';
+  });
+});
+
+// Fix Kalea dormitorio double summary bug
+document.querySelectorAll('.catd').forEach(d=>{
+  const summaries=d.querySelectorAll('summary');
+  if(summaries.length>1) summaries[0].remove();
+});
+
+// ── COVERFLOW ENGINE ──
+function initCoverflow(gallery){
+  const items = Array.from(gallery.querySelectorAll('.gi'));
+  if(!items.length) return;
+
+  // Create dots container after gallery
+  const dotsWrap = document.createElement('div');
+  dotsWrap.className = 'cf-dots';
+  items.forEach((_,i)=>{
+    const dot = document.createElement('button');
+    dot.className = 'cf-dot' + (i===0?' active':'');
+    dot.setAttribute('aria-label','Ir a imagen '+(i+1));
+    dot.addEventListener('click',()=>items[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}));
+    dotsWrap.appendChild(dot);
+  });
+  gallery.after(dotsWrap);
+  const dots = dotsWrap.querySelectorAll('.cf-dot');
+
+  function update(){
+    const cx = gallery.scrollLeft + gallery.offsetWidth/2;
+    let closest = 0, minD = Infinity;
+    items.forEach((item,i)=>{
+      const itemCx = item.offsetLeft + item.offsetWidth/2;
+      const d = Math.abs(itemCx - cx);
+      if(d < minD){ minD=d; closest=i; }
+    });
+    items.forEach((item,i)=>{
+      item.classList.remove('cf-active','cf-right');
+      if(i < closest) { /* left — default rotateY(40deg) already */ }
+      else if(i === closest){ item.classList.add('cf-active'); }
+      else { item.classList.add('cf-right'); }
+    });
+    dots.forEach((d,i)=>d.classList.toggle('active',i===closest));
+  }
+
+  // Set first card active
+  items[0].classList.add('cf-active');
+  items.forEach((item,i)=>{ if(i>0) item.classList.add('cf-right'); });
+
+  gallery.addEventListener('scroll', update, {passive:true});
+  // touch drag
+  let startX=0, startScroll=0, dragging=false;
+  gallery.addEventListener('pointerdown',e=>{
+    startX=e.clientX; startScroll=gallery.scrollLeft; dragging=true;
+    gallery.style.cursor='grabbing';
+  },{passive:true});
+  gallery.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    gallery.scrollLeft = startScroll - (e.clientX - startX);
+  },{passive:true});
+  ['pointerup','pointercancel'].forEach(ev=>
+    gallery.addEventListener(ev,()=>{ dragging=false; gallery.style.cursor=''; },{passive:true})
+  );
+  // keyboard
+  gallery.setAttribute('tabindex','0');
+  gallery.addEventListener('keydown',e=>{
+    const active = Array.from(items).findIndex(i=>i.classList.contains('cf-active'));
+    if(e.key==='ArrowRight' && active<items.length-1)
+      items[active+1].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    if(e.key==='ArrowLeft' && active>0)
+      items[active-1].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  });
+}
+document.querySelectorAll('.gallery').forEach(initCoverflow);
+
+// Active bottom nav highlight
+const sections=['muebles','electro','compare','links','tips'];
+const navLinks=document.querySelectorAll('.bnav a');
+const sectionEls=sections.map(id=>document.getElementById(id));
+const navIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=sectionEls.indexOf(e.target);
+      if(idx>-1) navLinks.forEach((l,i)=>{
+        l.style.color=i===idx?'var(--ink)':'var(--mu)';
+      });
+    }
+  });
+},{threshold:0.4});
+sectionEls.forEach(el=>{if(el)navIO.observe(el)});
+</script>
+</body>
+</html>
